@@ -8,7 +8,8 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $nama = 'Zaskia Rahmadiya';
-        return view('project.index', compact('nama'));
+        $nama = 'Zaskia Rahma Adiya';
+        $projects = require app_path('Data/project.php');
+        return view('project.index', compact('nama', 'projects'));
     }
 }
