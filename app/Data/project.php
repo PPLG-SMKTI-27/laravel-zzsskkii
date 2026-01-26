@@ -46,13 +46,5 @@ return [
         'technologies' => ['Laravel', 'JWT', 'Redis'],
         'status' => 'Active'
     ],
-    [
-        'id' => 6,
-        'name' => ' ki Backend',
-        'description' => 'RESTful API untuk aplikasi mobile dengan authentication dan real-time updates.',
-        'category' => 'API Development',
-        'image' => 'img/mobile-backend.jpg',
-        'technologies' => ['Laravel', 'JWT', 'Redis'],
-        'status' => 'Active'
-    ],
+    
 ];

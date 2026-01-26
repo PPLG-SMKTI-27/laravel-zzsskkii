@@ -5,83 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Masuk — KIA Studio</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+    
     <style>
-        body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+        /* Custom Fonts */
+        .font-typewriter { font-family: 'Courier Prime', monospace; }
+        .font-hand { font-family: 'Patrick Hand', cursive; }
+        .font-marker { font-family: 'Permanent Marker', cursive; }
+
+        /* Background Pattern: Kertas Grid */
+        .bg-paper-grid {
+            background-color: #fdfbf7;
+            background-image: 
+                linear-gradient(#e5e7eb 1px, transparent 1px), 
+                linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Efek Selotip */
+        .tape {
+            background-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            backdrop-filter: blur(2px);
+            border-left: 2px dotted rgba(255,255,255,0.5);
+            border-right: 2px dotted rgba(255,255,255,0.5);
+        }
     </style>
 </head>
 
-<body class="bg-amber-50 text-emerald-950 antialiased selection:bg-emerald-200">
+<body class="bg-paper-grid text-gray-800 antialiased overflow-hidden min-h-screen flex items-center justify-center relative">
 
-<div class="min-h-screen flex items-center justify-center px-6 py-12">
-    
-    <a href="/" class="absolute top-10 left-10 hidden md:flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-800 hover:text-emerald-500 transition">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Back to Home
+    <div class="absolute top-10 left-10 w-48 h-64 bg-emerald-800 rotate-[-6deg] shadow-lg border-4 border-white p-2 hidden md:block z-0">
+        <div class="w-full h-full bg-emerald-900 opacity-50"></div> </div>
+    <div class="absolute bottom-20 right-20 w-40 h-40 bg-yellow-200 rotate-[12deg] shadow-md z-0 hidden md:flex items-center justify-center">
+        <span class="font-hand text-xl text-yellow-800 rotate-[-12deg] font-bold">Don't Forget!</span>
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-20 h-8 bg-red-400/30 rotate-2 tape"></div>
+    </div>
+
+    <a href="/" class="absolute top-6 left-6 md:top-10 md:left-[280px] z-20 flex items-center gap-2 group">
+        <div class="bg-white border-2 border-black px-4 py-2 font-typewriter font-bold text-xs hover:-translate-y-1 hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] transition-all duration-200">
+            &larr; BACK TO HOME
+        </div>
     </a>
 
-    <div class="w-full max-w-md">
+    <div class="w-full max-w-md relative z-10 px-4">
         
-        <div class="text-center mb-10">
-            <div class="inline-flex w-14 h-14 bg-emerald-800 rounded-2xl items-center justify-center rotate-3 mb-6 shadow-xl shadow-emerald-900/20">
-                <span class="text-white font-black text-2xl">K</span>
+        <div class="relative bg-white p-8 md:p-10 border-2 border-gray-800 shadow-[8px_8px_0px_rgba(0,0,0,0.15)] rotate-1 transform transition hover:rotate-0 duration-300">
+            
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 bg-yellow-200/60 -rotate-2 tape z-20"></div>
+
+            <div class="text-center mb-8">
+                <div class="inline-flex w-16 h-16 bg-emerald-700 text-white border-4 border-white shadow-md items-center justify-center -rotate-6 mb-4 rounded-full">
+                    <span class="font-marker text-3xl">K</span>
+                </div>
+                <h1 class="text-4xl font-marker text-gray-900 tracking-wide mt-2">
+                    HELLO <span class="text-emerald-600 underline decoration-wavy decoration-2 decoration-yellow-400">AGAIN!</span>
+                </h1>
+                <p class="mt-2 font-hand text-xl text-gray-500 font-bold rotate-1">
+                    Silakan masuk ke studio.
+                </p>
             </div>
-            <h1 class="text-3xl font-black tracking-tighter uppercase text-emerald-900">
-                Welcome <span class="text-emerald-500">Back.</span>
-            </h1>
-            <p class="mt-3 text-sm font-medium text-emerald-800/60">
-                Belum punya akun? 
-                <a href="/register" class="text-emerald-600 hover:underline font-bold">Daftar sekarang</a>
-            </p>
-        </div>
 
-        <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-emerald-900/5 p-10 border border-emerald-50">
-            <form action="#" method="POST" class="space-y-5">
-                <div>
-                    <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-emerald-800/50 mb-2 ml-1">Email Address</label>
-                    <input type="email" required
+            @if ($errors->any() || session('error'))
+                <div class="mb-6 p-4 bg-red-100 border-l-4 border-red-500 rotate-[-1deg] shadow-sm relative">
+                    <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-16 h-4 bg-white/40 tape"></div>
+                    @foreach ($errors->all() as $error)
+                        <p class="font-hand text-red-700 font-bold text-lg leading-tight">* {{ $error }}</p>
+                    @endforeach
+                    @if (session('error'))
+                        <p class="font-hand text-red-700 font-bold text-lg leading-tight">* {{ session('error') }}</p>
+                    @endif
+                </div>
+            @endif
+
+            <form action="{{ route('login') }}" method="POST" class="space-y-6">
+                @csrf
+                
+                <div class="relative group">
+                    <label class="block font-marker text-gray-800 text-lg mb-1 ml-2 transform -rotate-1 group-focus-within:text-emerald-600 transition-colors">
+                        Email Address
+                    </label>
+                    <input type="email" name="email" value="{{ old('email') }}" required
                            placeholder="name@example.com"
-                           class="w-full px-6 py-4 rounded-2xl bg-emerald-50/30 border border-emerald-100 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-emerald-200">
+                           class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 border-dashed focus:border-solid focus:border-black font-typewriter text-sm rounded-sm focus:outline-none focus:bg-yellow-50 focus:shadow-[4px_4px_0px_#000] transition-all placeholder:text-gray-400">
                 </div>
 
-                <div>
-                    <div class="flex justify-between items-center mb-2 ml-1">
-                        <label class="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-800/50">Password</label>
-                        <a href="#" class="text-[10px] font-black uppercase tracking-widest text-emerald-500 hover:text-emerald-700">Forgot?</a>
+                <div class="relative group">
+                    <div class="flex justify-between items-center mb-1 ml-2 transform -rotate-1">
+                        <label class="font-marker text-gray-800 text-lg group-focus-within:text-emerald-600 transition-colors">Password</label>
+                        <a href="#" class="font-hand font-bold text-lg text-red-500 hover:underline decoration-wavy">Lupa password?</a>
                     </div>
-                    <input type="password" required
+                    <input type="password" name="password" required
                            placeholder="••••••••"
-                           class="w-full px-6 py-4 rounded-2xl bg-emerald-50/30 border border-emerald-100 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all placeholder:text-emerald-200">
+                           class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 border-dashed focus:border-solid focus:border-black font-typewriter text-sm rounded-sm focus:outline-none focus:bg-yellow-50 focus:shadow-[4px_4px_0px_#000] transition-all placeholder:text-gray-400">
                 </div>
 
-                <label class="flex items-center gap-3 cursor-pointer group ml-1">
+                <label class="flex items-center gap-3 cursor-pointer group ml-1 mt-2">
                     <div class="relative flex items-center">
-                        <input type="checkbox" class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border border-emerald-200 checked:bg-emerald-600 transition-all">
-                        <svg class="absolute h-3.5 w-3.5 text-white opacity-0 peer-checked:opacity-100 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="4"><path d="M5 13l4 4L19 7"/></svg>
+                        <input type="checkbox" name="remember" class="peer h-6 w-6 cursor-pointer appearance-none rounded-sm border-2 border-gray-800 checked:bg-emerald-600 transition-all shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
+                        <svg class="absolute h-4 w-4 text-white opacity-0 peer-checked:opacity-100 left-1 top-1 pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800/70 group-hover:text-emerald-600 transition">Ingat saya untuk 30 hari</span>
+                    <span class="font-hand font-bold text-xl text-gray-600 group-hover:text-black transition transform rotate-1">Ingat saya (30 hari)</span>
                 </label>
 
                 <button type="submit"
-                        class="w-full py-4 mt-4 rounded-full bg-emerald-800 text-white text-xs font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-900/10 hover:bg-emerald-700 hover:-translate-y-1 active:scale-95 transition-all duration-300">
-                    Sign In to Account
+                        class="w-full py-4 mt-6 bg-black text-white font-marker text-xl tracking-wider border-2 border-transparent hover:bg-white hover:text-black hover:border-black hover:shadow-[6px_6px_0px_#10b981] transition-all duration-200 transform hover:-translate-y-1 hover:-rotate-1">
+                    MASUK SEKARANG ->
                 </button>
             </form>
 
-            <div class="relative my-8 text-center">
-                <span class="absolute inset-x-0 top-1/2 h-px bg-emerald-50"></span>
-                <span class="relative bg-white px-4 text-[10px] font-black uppercase tracking-widest text-emerald-200">Secure Access</span>
+            <div class="mt-8 text-center border-t-2 border-dashed border-gray-200 pt-6">
+                <p class="font-hand text-xl font-bold text-gray-500">
+                    Belum punya akun? 
+                    <a href="/register" class="inline-block bg-yellow-200 px-2 transform -rotate-2 hover:rotate-2 transition-transform text-black border border-black shadow-[2px_2px_0px_#000]">
+                        Daftar disini
+                    </a>
+                </p>
             </div>
+            
+            <div class="absolute -right-3 top-20 w-8 h-16 border-4 border-gray-400 rounded-full border-l-0 z-20 opacity-70"></div>
 
-            <p class="text-center text-[10px] text-emerald-800/40 font-bold uppercase tracking-widest leading-relaxed">
-                © 2026 KIA STUDIO — BY ACCESSING THIS SYSTEM YOU AGREE TO OUR TERMS.
-            </p>
         </div>
 
-        <div class="mt-8 text-center md:hidden">
-            <a href="/" class="text-xs font-black uppercase tracking-widest text-emerald-800/50">← Back to Home</a>
-        </div>
+        <p class="text-center font-typewriter text-[10px] text-gray-400 mt-8 uppercase tracking-widest">
+            © 2026 KIA STUDIO — Est. 2024
+        </p>
     </div>
 </div>
 

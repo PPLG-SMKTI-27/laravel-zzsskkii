@@ -20,7 +20,7 @@
             <div class="ml-4 h-6 w-[1px] bg-emerald-100"></div>
 
             <a href="/login" class="ml-4 px-6 py-2.5 rounded-full bg-emerald-800 text-white text-xs font-black uppercase tracking-[0.2em] shadow-lg shadow-emerald-900/10 hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-95 transition-all duration-300">
-                Masuk
+                Login
             </a>
         </nav>
 
