@@ -127,6 +127,7 @@
                             {{ $project['description'] }}
                         </p>
                         
+                        @if($project['technologies'] && count($project['technologies']) > 0)
                         <div class="flex flex-wrap gap-2 mt-auto">
                             @foreach($project['technologies'] as $tech)
                             <span class="font-typewriter text-[10px] px-2 py-1 bg-[#e0ded5] text-[#231f1d]">
@@ -134,6 +135,7 @@
                             </span>
                             @endforeach
                         </div>
+                        @endif
                     </div>
                 </div>
                 @empty

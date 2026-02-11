@@ -9,20 +9,21 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('projects', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->text('description');
-            $table->string('category')->nullable();
-            $table->string('image')->nullable();
-            $table->json('technologies')->nullable();
-            $table->enum('status', ['Active', 'In Development', 'Completed'])->default('Active');
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->timestamps();
-        });
-    }
+    public function up()
+{
+    Schema::create('projects', function (Blueprint $table) {
+        $table->id();
+        $table->string('title'); // Pastikan baris ini ADA
+        $table->string('name')->nullable();
+        $table->text('description'); 
+        $table->string('image')->nullable();
+        $table->string('category')->nullable();
+        $table->json('technologies')->nullable();
+        $table->enum('status', ['Active', 'In Development', 'Completed'])->default('Active');
+        $table->foreignId('user_id')->nullable()->constrained()->onDelete('cascade');
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

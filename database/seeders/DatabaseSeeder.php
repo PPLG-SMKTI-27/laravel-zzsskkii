@@ -30,8 +30,16 @@ class DatabaseSeeder extends Seeder
             'password' => 'admin123',
         ]);
 
+
+        {
+            $this->call([
+                PortfolioSeeder::class,
+            ]);
+        }
+
         // Create sample projects for admin user
         Project::create([
+            'title' => 'KIA Management System',
             'name' => 'KIA Management System',
             'description' => 'Platform manajemen proyek yang dirancang untuk membantu tim bekerja lebih efisien melalui visualisasi data yang rapi.',
             'category' => 'Featured Platform',
@@ -41,6 +49,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Project::create([
+            'title' => 'Sistem Inventory',
             'name' => 'Sistem Inventory',
             'description' => 'Aplikasi manajemen inventory real-time dengan tracking stok otomatis dan laporan menyeluruh.',
             'category' => 'Web Application',
@@ -50,6 +59,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Project::create([
+            'title' => 'Dashboard Analytics',
             'name' => 'Dashboard Analytics',
             'description' => 'Dashboard interaktif untuk menganalisis data bisnis dengan visualisasi yang menarik.',
             'category' => 'Data Analytics',
@@ -59,6 +69,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Project::create([
+            'title' => 'CRM Platform',
             'name' => 'CRM Platform',
             'description' => 'Platform manajemen hubungan pelanggan dengan fitur automation dan reporting.',
             'category' => 'Business Solution',
@@ -68,6 +79,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Project::create([
+            'title' => 'Mobile App Backend',
             'name' => 'Mobile App Backend',
             'description' => 'RESTful API untuk aplikasi mobile dengan authentication dan real-time updates.',
             'category' => 'API Development',

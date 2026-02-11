@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'KIA — Creative Portfolio')</title>
+    <title>@yield('title', 'Zaskia  — Creative Portfolio')</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
