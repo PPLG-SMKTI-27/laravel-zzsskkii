@@ -10,7 +10,7 @@
         <nav class="hidden md:flex gap-8 bg-white px-8 py-3 shadow-lg rotate-1 border border-stone-200 relative group/nav" 
              style="clip-path: polygon(2% 0%, 98% 1%, 100% 98%, 0% 100%);">
             
-            <a href="/project" class="font-hand text-xl font-bold text-stone-800 hover:text-emerald-600 hover:underline hover:decoration-wavy hover:decoration-2 transition-colors">
+            <a href="/#work" class="font-hand text-xl font-bold text-stone-800 hover:text-emerald-600 hover:underline hover:decoration-wavy hover:decoration-2 transition-colors">
                 My Work
             </a>
             
@@ -56,7 +56,7 @@
         <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-24 h-8 bg-white/60 rotate-1 shadow-sm border-x border-stone-200"></div>
 
         <a href="/" @click="mobileMenuOpen = false" class="font-marker text-3xl text-stone-800 hover:text-emerald-600">Home</a>
-        <a href="/project" @click="mobileMenuOpen = false" class="font-hand text-3xl font-bold text-stone-700 hover:text-emerald-600">My Work</a>
+        <a href="/#work" @click="mobileMenuOpen = false" class="font-hand text-3xl font-bold text-stone-700 hover:text-emerald-600">My Work</a>
         <a href="/#services" @click="mobileMenuOpen = false" class="font-hand text-3xl font-bold text-stone-700 hover:text-emerald-600">Services</a>
         <a href="/#about" @click="mobileMenuOpen = false" class="font-hand text-3xl font-bold text-stone-700 hover:text-emerald-600">About Me</a>
         

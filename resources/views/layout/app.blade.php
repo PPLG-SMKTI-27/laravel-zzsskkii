@@ -131,51 +131,12 @@
         @yield('content')
     </main>
 
-    <!-- Footer dengan Animals & Social Links -->
-    <footer class="relative mt-40 pb-16 bg-[#231f1d] text-[#a8a29e] overflow-hidden border-t-4 border-[#3a5a40]">
+    <footer class="relative mt-24 pb-16 bg-[#231f1d] text-[#a8a29e] overflow-hidden border-t-4 border-[#3a5a40]">
         <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png'); filter: invert(1);"></div>
 
-        <style>
-            @keyframes slow-wiggle {
-                0%, 100% { transform: rotate(-3deg); }
-                50% { transform: rotate(3deg); }
-            }
-            .rotating-animal {
-                animation: slow-wiggle 3s ease-in-out infinite;
-                transform-origin: top center;
-            }
-            .delay-1 { animation-delay: 0.5s; }
-            .delay-2 { animation-delay: 1s; }
-        </style>
-
-        <div class="max-w-6xl mx-auto px-6 relative z-20">
-            <div class="flex flex-wrap justify-center items-start gap-6 md:gap-10 -mt-4">
-                
-                <!-- Pink Pig -->
-                <div class="group relative mt-12 transition-transform duration-500 hover:z-30 origin-top hover:rotate-6">
-                    <div class="flex justify-center items-center rotating-animal">
-                        <svg width="120" height="120" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="50" cy="55" rx="35" ry="30" fill="#EC4899" stroke="#DB2777" stroke-width="2"/>
-                            <circle cx="50" cy="30" r="20" fill="#EC4899" stroke="#DB2777" stroke-width="2"/>
-                            <ellipse cx="50" cy="25" rx="10" ry="8" fill="#F472B6" stroke="#DB2777" stroke-width="1.5"/>
-                            <circle cx="47" cy="25" r="1.5" fill="#DB2777"/>
-                            <circle cx="53" cy="25" r="1.5" fill="#DB2777"/>
-                            <circle cx="42" cy="26" r="2" fill="#1F2937"/>
-                            <circle cx="58" cy="26" r="2" fill="#1F2937"/>
-                            <ellipse cx="38" cy="15" rx="6" ry="12" fill="#EC4899" stroke="#DB2777" stroke-width="1.5" transform="rotate(-30 38 15)"/>
-                            <ellipse cx="62" cy="15" rx="6" ry="12" fill="#EC4899" stroke="#DB2777" stroke-width="1.5" transform="rotate(30 62 15)"/>
-                            <rect x="30" y="80" width="8" height="15" rx="4" fill="#EC4899" stroke="#DB2777" stroke-width="1.5"/>
-                            <rect x="45" y="80" width="8" height="15" rx="4" fill="#EC4899" stroke="#DB2777" stroke-width="1.5"/>
-                            <rect x="60" y="80" width="8" height="15" rx="4" fill="#EC4899" stroke="#DB2777" stroke-width="1.5"/>
-                            <path d="M 80 50 Q 95 45 92 35" stroke="#DB2777" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                            <ellipse cx="50" cy="60" rx="15" ry="12" fill="#F472B6" opacity="0.6"/>
-                        </svg>
-                    </div>
-                    <p class="font-hand text-center text-[#EC4899] font-bold text-xs mt-3 tracking-widest">PINK PIG 🐷</p>
-                </div>
-
-                <!-- Instagram Card -->
-                <a href="https://www.instagram.com/zskirhma" target="_blank" rel="noopener noreferrer" class="group relative mt-12 transition-transform duration-500 hover:z-30 origin-top hover:rotate-6">
+        <div class="max-w-5xl mx-auto px-6 relative z-20">
+            <div class="pt-16 flex flex-wrap justify-center items-start gap-8 md:gap-12">
+                <a href="https://www.instagram.com/zskirhma" target="_blank" rel="noopener noreferrer" class="group relative transition-transform duration-300 hover:-rotate-1">
                     <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-3 h-8 bg-[#6d4c41] rounded-sm shadow-md z-20 border-r border-[#3e2723]"></div>
                     <div class="bg-[#f5f5f0] p-3 pb-6 w-32 shadow-xl transform -rotate-2 group-hover:rotate-0 transition duration-300">
                         <div class="bg-[#d7ccc8] h-24 w-full flex items-center justify-center text-[#5d4037] border border-[#d7ccc8] group-hover:bg-[#E1306C] group-hover:text-white transition-colors duration-500">
@@ -185,61 +146,19 @@
                     </div>
                 </a>
 
-                <!-- Orange Cat -->
-                <div class="group relative mt-12 transition-transform duration-500 hover:z-30 origin-top hover:rotate-6">
-                    <div class="flex justify-center items-center rotating-animal delay-1">
-                        <svg width="120" height="120" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M 30 70 Q 10 65 20 45" stroke="#D97706" stroke-width="3" fill="none" stroke-linecap="round"/>
-                            <ellipse cx="50" cy="60" rx="28" ry="22" fill="#F59E0B" stroke="#D97706" stroke-width="2"/>
-                            <circle cx="65" cy="40" r="16" fill="#F59E0B" stroke="#D97706" stroke-width="2"/>
-                            <polygon points="55,30 52,15 63,26" fill="#F59E0B" stroke="#D97706" stroke-width="1.5"/>
-                            <polygon points="75,30 78,15 67,26" fill="#F59E0B" stroke="#D97706" stroke-width="1.5"/>
-                            <circle cx="60" cy="38" r="1.5" fill="#1F2937"/>
-                            <circle cx="70" cy="38" r="1.5" fill="#1F2937"/>
-                            <polygon points="65,42 63,40 67,40" fill="#FCA5A5"/>
-                            <path d="M 55 42 L 50 41 M 55 44 L 49 45" stroke="#D97706" stroke-width="1"/>
-                            <path d="M 75 42 L 80 41 M 75 44 L 81 45" stroke="#D97706" stroke-width="1"/>
-                            <rect x="35" y="75" width="6" height="12" rx="3" fill="#F59E0B" stroke="#D97706" stroke-width="1.5"/>
-                            <rect x="45" y="77" width="6" height="12" rx="3" fill="#F59E0B" stroke="#D97706" stroke-width="1.5"/>
-                            <rect x="58" y="77" width="6" height="12" rx="3" fill="#F59E0B" stroke="#D97706" stroke-width="1.5"/>
-                        </svg>
-                    </div>
-                    <p class="font-hand text-center text-[#F59E0B] font-bold text-xs mt-3 tracking-widest">ORANGE CAT 🐱</p>
-                </div>
-
-                <!-- Let's Talk Card -->
-                <div class="group relative mx-2 transition-transform duration-700 ease-in-out hover:scale-105 origin-top hover:rotate-1">
+                <div class="relative mx-2">
                     <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-[2px] h-16 bg-[#bcaaa4]"></div>
                     <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#a1887f] rounded-full z-30 shadow-sm"></div>
                     <div class="bg-[#e6e2dd] p-8 rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-[#d7ccc8] max-w-sm text-center relative mt-1">
                         <h2 class="font-marker text-4xl text-[#3e2723] mb-2 opacity-90">LET'S TALK</h2>
                         <p class="font-courier text-[#5d4037] mb-6 text-xs uppercase tracking-widest opacity-70">Open for Collaboration</p>
-                        <a href="mailto:zskirahma1210@gmail.com" class="inline-block bg-[#3a5a40] text-[#dad7cd] px-6 py-3 font-courier text-base rounded-sm shadow-lg hover:bg-[#344e41] hover:text-white transition-all transform group-hover:-translate-y-1 border border-[#344e41]">
+                        <a href="mailto:zskirahma1210@gmail.com" class="inline-block bg-[#3a5a40] text-[#dad7cd] px-6 py-3 font-courier text-base rounded-sm shadow-lg hover:bg-[#344e41] hover:text-white transition-all border border-[#344e41]">
                             zskirahma1210@gmail.com
                         </a>
                     </div>
                 </div>
 
-                <!-- Yellow Duck -->
-                <div class="group relative mt-12 transition-transform duration-500 hover:z-30 origin-top hover:-rotate-6">
-                    <div class="flex justify-center items-center rotating-animal delay-2">
-                        <svg width="120" height="120" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="45" cy="60" rx="26" ry="20" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
-                            <circle cx="60" cy="40" r="14" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
-                            <ellipse cx="70" cy="42" rx="7" ry="4" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
-                            <circle cx="58" cy="38" r="1.5" fill="#1F2937"/>
-                            <ellipse cx="40" cy="60" rx="12" ry="7" fill="#FBBF24" stroke="#D97706" stroke-width="1.5" transform="rotate(-10 40 60)"/>
-                            <line x1="40" y1="78" x2="40" y2="88" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
-                            <line x1="50" y1="78" x2="50" y2="88" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
-                            <polygon points="36,88 44,88 40,84" fill="#F97316"/>
-                            <polygon points="46,88 54,88 50,84" fill="#F97316"/>
-                        </svg>
-                    </div>
-                    <p class="font-hand text-center text-[#FCD34D] font-bold text-xs mt-3 tracking-widest">YELLOW DUCK 🐥</p>
-                </div>
-
-                <!-- TikTok Card -->
-                <a href="https://www.tiktok.com/@zskamdya" target="_blank" rel="noopener noreferrer" class="group relative mt-16 transition-transform duration-500 hover:z-30 origin-top hover:-rotate-6">
+                <a href="https://www.tiktok.com/@zskamdya" target="_blank" rel="noopener noreferrer" class="group relative transition-transform duration-300 hover:rotate-1">
                     <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-3 h-8 bg-[#6d4c41] rounded-sm shadow-md z-20 border-r border-[#3e2723]"></div>
                     <div class="bg-[#f5f5f0] p-3 pb-6 w-32 shadow-xl transform rotate-2 group-hover:rotate-0 transition duration-300">
                         <div class="bg-[#d7ccc8] h-24 w-full flex items-center justify-center text-[#5d4037] border border-[#d7ccc8] group-hover:bg-black group-hover:text-white transition-colors duration-500">
@@ -248,12 +167,11 @@
                         <p class="font-hand text-center text-[#5d4037] font-bold text-xs mt-3 tracking-widest">TIKTOK</p>
                     </div>
                 </a>
-
             </div>
 
-            <div class="mt-20 text-center border-t border-[#3e2723] pt-8 opacity-60">
+            <div class="mt-16 text-center border-t border-[#3e2723] pt-8 opacity-60">
                 <p class="font-courier text-xs text-[#a1887f] tracking-[0.2em] uppercase">
-                    © 2026 KIA Studio • Samarinda, ID
+                    © 2026 KIA STUDIO • SAMARINDA
                 </p>
             </div>
         </div>

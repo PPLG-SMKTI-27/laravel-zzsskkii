@@ -108,7 +108,7 @@
                         </span>
                     </h1>
 
-                    <p class="text-lg md:text-xl leading-relaxed bg-white/80 p-4 shadow-sm border border-stone-300 rounded-lg -rotate-1 max-w-lg relative">
+                    <p class="text-lg md:text-xl leading-relaxed bg-white/80 p-4 shadow-sm border border-stone-300 rounded-lg -rotate-1 max-w-md relative">
                         <span class="absolute -top-3 left-1/2 w-4 h-4 rounded-full bg-red-400 shadow-sm border border-red-500"></span>
                         Siswi dari SMK TI Airlangga Samarinda yang sedang belajar dan mengembangkan kemampuan di bidang desain dan web development.
                     </p>
@@ -144,12 +144,12 @@
             </div>
         </header>
 
-        <div class="bg-stone-900 text-white py-6 -rotate-1 scale-105 border-y-4 border-dashed border-stone-600 overflow-hidden relative z-20 shadow-xl">
-            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center font-marker text-2xl opacity-70 tracking-widest">
+        <div class="bg-white/80 py-5 -rotate-1 scale-[1.01] border-y-2 border-dashed border-stone-300 overflow-hidden relative z-20 shadow-sm backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center font-marker text-xl md:text-2xl text-stone-600 tracking-[0.18em]">
                 <span>SMK TI</span>
                 <span>AIRLANGGA</span>
                 <span>SAMARINDA</span>
-                <span class="hidden md:inline">STUDENT</span>
+                <span class="hidden md:inline">PORTFOLIO</span>
             </div>
         </div>
 
@@ -209,8 +209,74 @@
             </div>
         </section>
 
+        <section id="work" class="py-24 px-6 relative">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col items-center mb-16">
+                    <h2 class="font-marker text-5xl md:text-6xl mb-4 relative inline-block">
+                        My Work
+                        <svg class="absolute w-[120%] -bottom-4 -left-[10%] text-emerald-500" height="20" viewBox="0 0 100 20" preserveAspectRatio="none">
+                            <path d="M0,10 Q50,20 100,5" fill="none" stroke="currentColor" stroke-width="3"/>
+                        </svg>
+                    </h2>
+                    <p class="font-hand text-2xl text-stone-600 text-center max-w-2xl">
+                        Beberapa project yang saya kerjakan dan simpan di folder project saya.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="group relative">
+                        <div class="tape tape-yellow -top-3 left-1/2 -translate-x-1/2 rotate-2"></div>
+                        <div class="polaroid -rotate-2 group-hover:rotate-0 transition duration-500 bg-white p-3 pb-4 h-full flex flex-col">
+                            <div class="overflow-hidden border-2 border-stone-900 rounded-sm">
+                                <img src="{{ asset('img/my-work-1.jpg') }}" alt="Training UUK Posyandu KIA" class="w-full aspect-[4/3] object-cover hover:scale-105 transition duration-700">
+                            </div>
+                            <div class="mt-4 px-2 flex flex-col flex-1">
+                                <h3 class="font-bold text-2xl">Training UUK Posyandu KIA</h3>
+                                <p class="font-hand text-stone-500 text-lg">Latihan project web untuk kebutuhan UUK dan tema posyandu.</p>
+                                <a href="{{ route('my-work.show', 'training-uuk-posyandu-kia') }}" class="inline-block mt-5 bg-stone-900 text-white px-4 py-2 font-typewriter text-xs uppercase tracking-[0.18em] hover:bg-emerald-600 transition self-start">
+                                    Buka Project
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group relative md:mt-10">
+                        <div class="tape tape-pink -top-3 left-1/2 -translate-x-1/2 -rotate-3"></div>
+                        <div class="polaroid rotate-1 group-hover:rotate-0 transition duration-500 bg-white p-3 pb-4 h-full flex flex-col">
+                            <div class="overflow-hidden border-2 border-stone-900 rounded-sm">
+                                <img src="{{ asset('img/my-work-2.jpg') }}" alt="Absensi Siswa" class="w-full aspect-[4/3] object-cover hover:scale-105 transition duration-700">
+                            </div>
+                            <div class="mt-4 px-2 flex flex-col flex-1">
+                                <h3 class="font-bold text-2xl">Absensi Siswa</h3>
+                                <p class="font-hand text-stone-500 text-lg">Project berbasis Laravel untuk belajar membuat sistem absensi siswa.</p>
+                                <a href="{{ route('my-work.show', 'absensi-siswa') }}" class="inline-block mt-5 bg-stone-900 text-white px-4 py-2 font-typewriter text-xs uppercase tracking-[0.18em] hover:bg-emerald-600 transition self-start">
+                                    Buka Project
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group relative">
+                        <div class="tape tape-blue -top-3 left-1/2 -translate-x-1/2 rotate-3"></div>
+                        <div class="polaroid -rotate-1 group-hover:rotate-0 transition duration-500 bg-white p-3 pb-4 h-full flex flex-col">
+                            <div class="overflow-hidden border-2 border-stone-900 rounded-sm">
+                                <img src="{{ asset('img/my-work-3.jpg') }}" alt="KIA Eskul" class="w-full aspect-[4/3] object-cover hover:scale-105 transition duration-700">
+                            </div>
+                            <div class="mt-4 px-2 flex flex-col flex-1">
+                                <h3 class="font-bold text-2xl">KIA Eskul</h3>
+                                <p class="font-hand text-stone-500 text-lg">Project web untuk pengelolaan kegiatan ekstrakurikuler dan latihan dashboard.</p>
+                                <a href="{{ route('my-work.show', 'kia-eskul') }}" class="inline-block mt-5 bg-stone-900 text-white px-4 py-2 font-typewriter text-xs uppercase tracking-[0.18em] hover:bg-emerald-600 transition self-start">
+                                    Buka Project
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- [ABOUT ME SECTION] -->
-        <section id="about" class="py-32 px-6 relative">
+        <section id="about" class="pt-24 pb-40 px-6 relative">
             <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
                 <div class="relative order-2 md:order-1">
                     <div class="inline-block bg-emerald-100 text-emerald-800 px-4 py-1 rotate-1 mb-6 font-hand font-bold text-xl">

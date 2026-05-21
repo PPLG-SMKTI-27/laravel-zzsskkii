@@ -13,6 +13,41 @@ Route::get('/', function () {
 
 Route::get('/project', [ProjectController::class, 'index']);
 
+Route::get('/my-work/{slug}', function (string $slug) {
+    $works = [
+        'training-uuk-posyandu-kia' => [
+            'title' => 'Training UUK Posyandu KIA',
+            'subtitle' => 'Latihan project web untuk kebutuhan UUK dan tema posyandu.',
+            'image' => 'img/project-1.jpg',
+            'stack' => ['Laravel', 'Blade', 'CSS'],
+            'folder' => '/Users/zaskiarahmaadiya/Project/training-uuk-posyandu-kia',
+            'description' => 'Project ini saya gunakan sebagai latihan pembuatan web dengan tema posyandu dan kebutuhan latihan UUK. Fokusnya ada pada tampilan halaman, alur sederhana, dan pembiasaan mengerjakan project berbasis web.',
+        ],
+        'absensi-siswa' => [
+            'title' => 'Absensi Siswa',
+            'subtitle' => 'Project berbasis Laravel untuk belajar membuat sistem absensi siswa.',
+            'image' => 'img/project-2.jpg',
+            'stack' => ['Laravel', 'PHP', 'MySQL'],
+            'folder' => '/Users/zaskiarahmaadiya/Project/absensi_siswa',
+            'description' => 'Project ini saya kerjakan untuk belajar membuat sistem absensi siswa. Dari project ini saya latihan memahami struktur Laravel, form input, dan pengelolaan data yang berhubungan dengan kebutuhan sekolah.',
+        ],
+        'kia-eskul' => [
+            'title' => 'KIA Eskul',
+            'subtitle' => 'Project web untuk pengelolaan kegiatan ekstrakurikuler dan latihan dashboard.',
+            'image' => 'img/dashboard-preview.jpg',
+            'stack' => ['Laravel', 'Dashboard UI', 'CRUD'],
+            'folder' => '/Users/zaskiarahmaadiya/Project/kia-eskul',
+            'description' => 'Project ini saya gunakan untuk latihan membuat website yang berhubungan dengan kegiatan ekstrakurikuler. Fokus utamanya adalah tampilan dashboard, pengelolaan data, dan pengalaman membuat project yang lebih rapi.',
+        ],
+    ];
+
+    abort_unless(isset($works[$slug]), 404);
+
+    return view('my-work.show', [
+        'work' => $works[$slug],
+    ]);
+})->name('my-work.show');
+
 Route::get('/test-image', function () {
     return view('test-image');
 });
