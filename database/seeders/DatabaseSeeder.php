@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
         {
             $this->call([
                 PortfolioSeeder::class,
+                TeacherUserSeeder::class,
             ]);
         }
 

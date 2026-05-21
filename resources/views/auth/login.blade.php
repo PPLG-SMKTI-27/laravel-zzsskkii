@@ -3,136 +3,266 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk — KIA Studio</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Login - KIA Studio</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
-    
+
     <style>
-        /* Custom Fonts */
         .font-typewriter { font-family: 'Courier Prime', monospace; }
         .font-hand { font-family: 'Patrick Hand', cursive; }
         .font-marker { font-family: 'Permanent Marker', cursive; }
 
-        /* Background Pattern: Kertas Grid */
-        .bg-paper-grid {
-            background-color: #fdfbf7;
-            background-image: 
-                linear-gradient(#e5e7eb 1px, transparent 1px), 
-                linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
-            background-size: 20px 20px;
+        body {
+            background-color: #f6f2e8;
+            background-image:
+                linear-gradient(#d8d3c5 1px, transparent 1px),
+                linear-gradient(90deg, #d8d3c5 1px, transparent 1px);
+            background-size: 28px 28px;
         }
 
-        /* Efek Selotip */
-        .tape {
-            background-color: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-            backdrop-filter: blur(2px);
-            border-left: 2px dotted rgba(255,255,255,0.5);
-            border-right: 2px dotted rgba(255,255,255,0.5);
+        #loginWaveCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.78;
+        }
+
+        .page-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .paper-card {
+            background: #fffdf8;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+            border: 2px solid #d6d0c3;
+        }
+
+        .input-line {
+            border: none;
+            border-bottom: 2px dashed #9ca3af;
+            background: transparent;
+        }
+
+        .input-line:focus {
+            outline: none;
+            border-bottom-color: #111827;
+            box-shadow: none;
         }
     </style>
 </head>
+<body class="min-h-screen text-[#1f2937] antialiased font-typewriter">
+    <canvas id="loginWaveCanvas" resize></canvas>
 
-<body class="bg-paper-grid text-gray-800 antialiased overflow-hidden min-h-screen flex items-center justify-center relative">
-
-    <div class="absolute top-10 left-10 w-48 h-64 bg-emerald-800 rotate-[-6deg] shadow-lg border-4 border-white p-2 hidden md:block z-0">
-        <div class="w-full h-full bg-emerald-900 opacity-50"></div> </div>
-    <div class="absolute bottom-20 right-20 w-40 h-40 bg-yellow-200 rotate-[12deg] shadow-md z-0 hidden md:flex items-center justify-center">
-        <span class="font-hand text-xl text-yellow-800 rotate-[-12deg] font-bold">Don't Forget!</span>
-        <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-20 h-8 bg-red-400/30 rotate-2 tape"></div>
-    </div>
-
-    <a href="/" class="absolute top-6 left-6 md:top-10 md:left-[280px] z-20 flex items-center gap-2 group">
-        <div class="bg-white border-2 border-black px-4 py-2 font-typewriter font-bold text-xs hover:-translate-y-1 hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] transition-all duration-200">
-            &larr; BACK TO HOME
-        </div>
-    </a>
-
-    <div class="w-full max-w-md relative z-10 px-4">
-        
-        <div class="relative bg-white p-8 md:p-10 border-2 border-gray-800 shadow-[8px_8px_0px_rgba(0,0,0,0.15)] rotate-1 transform transition hover:rotate-0 duration-300">
-            
-            <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 bg-yellow-200/60 -rotate-2 tape z-20"></div>
-
-            <div class="text-center mb-8">
-                <div class="inline-flex w-16 h-16 bg-emerald-700 text-white border-4 border-white shadow-md items-center justify-center -rotate-6 mb-4 rounded-full">
-                    <span class="font-marker text-3xl">K</span>
-                </div>
-                <h1 class="text-4xl font-marker text-gray-900 tracking-wide mt-2">
-                    HELLO <span class="text-emerald-600 underline decoration-wavy decoration-2 decoration-yellow-400">AGAIN!</span>
-                </h1>
-                <p class="mt-2 font-hand text-xl text-gray-500 font-bold rotate-1">
-                    Silakan masuk ke studio.
+    <main class="page-layer min-h-screen flex items-center justify-center px-5 py-10">
+        <section class="w-full max-w-4xl grid md:grid-cols-2 gap-8 items-stretch">
+            <div class="paper-card p-8 md:p-10 rotate-[-1deg] relative">
+                <div class="absolute -top-4 left-8 w-20 h-8 bg-yellow-200/70 rotate-[-4deg] border border-yellow-300"></div>
+                <p class="font-hand text-lg text-emerald-700 mb-2">Welcome back</p>
+                <h1 class="font-marker text-4xl md:text-5xl text-[#111827] leading-tight">KIA Studio</h1>
+                <p class="mt-4 text-sm text-gray-600 leading-relaxed">
+                    Masuk ke dashboard untuk mengelola proyek, status, dan konten portfolio.
                 </p>
+
+                <div class="mt-8 border-l-4 border-emerald-500 pl-4">
+                    <p class="font-hand text-2xl text-gray-700">"Design with story, build with clarity."</p>
+                </div>
+
+                <a href="{{ url('/') }}" class="inline-block mt-8 px-4 py-2 bg-[#111827] text-white text-xs font-bold tracking-[0.2em] uppercase hover:bg-emerald-600 transition">
+                    Kembali ke Website
+                </a>
             </div>
 
-            @if ($errors->any() || session('error'))
-                <div class="mb-6 p-4 bg-red-100 border-l-4 border-red-500 rotate-[-1deg] shadow-sm relative">
-                    <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-16 h-4 bg-white/40 tape"></div>
-                    @foreach ($errors->all() as $error)
-                        <p class="font-hand text-red-700 font-bold text-lg leading-tight">* {{ $error }}</p>
-                    @endforeach
-                    @if (session('error'))
-                        <p class="font-hand text-red-700 font-bold text-lg leading-tight">* {{ session('error') }}</p>
-                    @endif
-                </div>
-            @endif
+            <div class="paper-card p-8 md:p-10 rotate-[1deg] relative">
+                <div class="absolute -top-4 right-8 w-20 h-8 bg-sky-200/70 rotate-[5deg] border border-sky-300"></div>
 
-            <form action="{{ route('login') }}" method="POST" class="space-y-6">
-                @csrf
-                
-                <div class="relative group">
-                    <label class="block font-marker text-gray-800 text-lg mb-1 ml-2 transform -rotate-1 group-focus-within:text-emerald-600 transition-colors">
-                        Email Address
-                    </label>
-                    <input type="email" name="email" value="{{ old('email') }}" required
-                           placeholder="name@example.com"
-                           class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 border-dashed focus:border-solid focus:border-black font-typewriter text-sm rounded-sm focus:outline-none focus:bg-yellow-50 focus:shadow-[4px_4px_0px_#000] transition-all placeholder:text-gray-400">
-                </div>
+                <h2 class="font-marker text-3xl text-[#111827] mb-6">Login Admin</h2>
 
-                <div class="relative group">
-                    <div class="flex justify-between items-center mb-1 ml-2 transform -rotate-1">
-                        <label class="font-marker text-gray-800 text-lg group-focus-within:text-emerald-600 transition-colors">Password</label>
-                        <a href="#" class="font-hand font-bold text-lg text-red-500 hover:underline decoration-wavy">Lupa password?</a>
+                @if (session('status'))
+                    <div class="mb-4 p-3 border border-green-300 bg-green-50 text-green-700 text-sm">
+                        {{ session('status') }}
                     </div>
-                    <input type="password" name="password" required
-                           placeholder="••••••••"
-                           class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-300 border-dashed focus:border-solid focus:border-black font-typewriter text-sm rounded-sm focus:outline-none focus:bg-yellow-50 focus:shadow-[4px_4px_0px_#000] transition-all placeholder:text-gray-400">
-                </div>
+                @endif
 
-                <label class="flex items-center gap-3 cursor-pointer group ml-1 mt-2">
-                    <div class="relative flex items-center">
-                        <input type="checkbox" name="remember" class="peer h-6 w-6 cursor-pointer appearance-none rounded-sm border-2 border-gray-800 checked:bg-emerald-600 transition-all shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
-                        <svg class="absolute h-4 w-4 text-white opacity-0 peer-checked:opacity-100 left-1 top-1 pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                @if ($errors->any())
+                    <div class="mb-4 p-3 border border-red-300 bg-red-50 text-red-700 text-sm">
+                        <ul class="list-disc list-inside space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
-                    <span class="font-hand font-bold text-xl text-gray-600 group-hover:text-black transition transform rotate-1">Ingat saya (30 hari)</span>
-                </label>
+                @endif
 
-                <button type="submit"
-                        class="w-full py-4 mt-6 bg-black text-white font-marker text-xl tracking-wider border-2 border-transparent hover:bg-white hover:text-black hover:border-black hover:shadow-[6px_6px_0px_#10b981] transition-all duration-200 transform hover:-translate-y-1 hover:-rotate-1">
-                    MASUK SEKARANG ->
-                </button>
-            </form>
+                <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                    @csrf
 
-            <div class="mt-8 text-center border-t-2 border-dashed border-gray-200 pt-6">
-                <p class="font-hand text-xl font-bold text-gray-500">
-                    Belum punya akun? 
-                    <a href="/register" class="inline-block bg-yellow-200 px-2 transform -rotate-2 hover:rotate-2 transition-transform text-black border border-black shadow-[2px_2px_0px_#000]">
-                        Daftar disini
-                    </a>
-                </p>
+                    <div>
+                        <label for="email" class="block text-xs font-bold tracking-[0.2em] uppercase text-gray-500 mb-2">Email</label>
+                        <input
+                            id="email"
+                            type="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            required
+                            autofocus
+                            autocomplete="username"
+                            class="input-line w-full px-0 py-2"
+                            placeholder="you@example.com"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-xs font-bold tracking-[0.2em] uppercase text-gray-500 mb-2">Password</label>
+                        <input
+                            id="password"
+                            type="password"
+                            name="password"
+                            required
+                            autocomplete="current-password"
+                            class="input-line w-full px-0 py-2"
+                            placeholder="********"
+                        >
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4">
+                        <label for="remember_me" class="inline-flex items-center gap-2 text-sm text-gray-600">
+                            <input id="remember_me" type="checkbox" name="remember" class="rounded border-gray-400 text-emerald-600 focus:ring-emerald-500">
+                            Remember me
+                        </label>
+
+                        @if (Route::has('password.request'))
+                            <a href="{{ route('password.request') }}" class="text-sm text-gray-600 hover:text-emerald-700 underline">
+                                Lupa password?
+                            </a>
+                        @endif
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full py-3 bg-[#111827] text-white font-bold tracking-[0.22em] uppercase shadow-[4px_4px_0px_#9ca3af] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition"
+                    >
+                        Log In
+                    </button>
+                </form>
             </div>
-            
-            <div class="absolute -right-3 top-20 w-8 h-16 border-4 border-gray-400 rounded-full border-l-0 z-20 opacity-70"></div>
+        </section>
+    </main>
 
-        </div>
+    <script src="https://cdn.jsdelivr.net/npm/paper@0.12.17/dist/paper-full.min.js"></script>
+    <script>
+        (function () {
+            const canvas = document.getElementById('loginWaveCanvas');
+            if (!canvas || typeof window.paper === 'undefined') {
+                return;
+            }
 
-        <p class="text-center font-typewriter text-[10px] text-gray-400 mt-8 uppercase tracking-widest">
-            © 2026 KIA STUDIO — Est. 2024
-        </p>
-    </div>
-</div>
+            paper.setup(canvas);
 
+            const waves = [];
+            const pointer = {
+                x: paper.view.size.width / 2,
+                y: paper.view.size.height / 2,
+                radius: 160,
+                strength: 0.45,
+                active: false
+            };
+
+            function createWave(config) {
+                const path = new paper.Path({
+                    strokeColor: config.color,
+                    strokeWidth: config.strokeWidth,
+                    strokeCap: 'round',
+                    opacity: config.opacity
+                });
+
+                const points = [];
+                const segmentCount = Math.max(12, Math.round(paper.view.size.width / config.step));
+                for (let i = 0; i <= segmentCount; i++) {
+                    const x = (i / segmentCount) * paper.view.size.width;
+                    path.add(new paper.Point(x, config.baseY));
+                    points.push({ baseY: config.baseY, offset: 0, velocity: 0 });
+                }
+
+                waves.push({
+                    path,
+                    points,
+                    speed: config.speed,
+                    amplitude: config.amplitude,
+                    tension: config.tension,
+                    damping: config.damping,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            function buildScene() {
+                paper.project.clear();
+                waves.length = 0;
+                const h = paper.view.size.height;
+
+                createWave({ baseY: h * 0.26, color: '#34d399', strokeWidth: 2.6, opacity: 0.45, step: 56, speed: 0.018, amplitude: 12, tension: 0.09, damping: 0.84 });
+                createWave({ baseY: h * 0.34, color: '#60a5fa', strokeWidth: 2.2, opacity: 0.36, step: 60, speed: 0.015, amplitude: 10, tension: 0.085, damping: 0.85 });
+                createWave({ baseY: h * 0.42, color: '#f59e0b', strokeWidth: 2.0, opacity: 0.24, step: 64, speed: 0.013, amplitude: 9, tension: 0.08, damping: 0.86 });
+            }
+
+            function applyForce(point, pointX) {
+                if (!pointer.active) return;
+
+                const dx = pointX - pointer.x;
+                const dy = (point.baseY + point.offset) - pointer.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance > pointer.radius) return;
+
+                const falloff = 1 - (distance / pointer.radius);
+                point.velocity += (dy > 0 ? 1 : -1) * falloff * falloff * pointer.strength * 4.2;
+            }
+
+            paper.view.onMouseMove = function (event) {
+                pointer.x = event.point.x;
+                pointer.y = event.point.y;
+                pointer.active = true;
+            };
+
+            paper.view.onFrame = function (event) {
+                waves.forEach((wave) => {
+                    for (let i = 0; i < wave.path.segments.length; i++) {
+                        const point = wave.points[i];
+                        const segment = wave.path.segments[i];
+                        const target = Math.sin((i * 0.33) + (event.count * wave.speed) + wave.phase) * wave.amplitude;
+
+                        applyForce(point, segment.point.x);
+
+                        point.velocity += (target - point.offset) * wave.tension;
+                        point.velocity *= wave.damping;
+                        point.offset += point.velocity;
+                        segment.point.y = point.baseY + point.offset;
+                    }
+
+                    wave.path.smooth({ type: 'continuous' });
+                });
+            };
+
+            paper.view.onResize = buildScene;
+
+            window.addEventListener('touchmove', function (event) {
+                const touch = event.touches && event.touches[0];
+                if (!touch) return;
+                pointer.x = touch.clientX;
+                pointer.y = touch.clientY;
+                pointer.active = true;
+            }, { passive: true });
+
+            window.addEventListener('touchend', function () { pointer.active = false; }, { passive: true });
+            window.addEventListener('mouseleave', function () { pointer.active = false; });
+            window.addEventListener('blur', function () { pointer.active = false; });
+
+            buildScene();
+        })();
+    </script>
 </body>
 </html>

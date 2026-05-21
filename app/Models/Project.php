@@ -21,6 +21,11 @@ protected $fillable = [
         'technologies' => 'array',
     ];
 
+    public function getNameAttribute($value): string
+    {
+        return (string) ($value ?? $this->attributes['title'] ?? '');
+    }
+
     /**
      * Ensure technologies is always an array
      */

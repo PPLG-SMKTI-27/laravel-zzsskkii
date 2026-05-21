@@ -72,12 +72,31 @@
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #555; border-radius: 10px; }
+
+        /* Paper.js Wave Layer */
+        #dashboardWaveCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .dashboard-layer {
+            position: relative;
+            z-index: 10;
+        }
     </style>
 </head>
 
 <body class="bg-paper-grid text-[#231f1d] antialiased font-typewriter overflow-hidden">
 
-<div class="min-h-screen flex">
+<div id="dashboardContent">
+<canvas id="dashboardWaveCanvas" resize></canvas>
+
+<div class="min-h-screen flex dashboard-layer">
     
     <aside class="w-72 bg-carton text-gray-200 shadow-[4px_0_15px_rgba(0,0,0,0.5)] fixed h-screen flex flex-col z-30 relative border-r-[3px] border-[#333] border-dashed">
         
@@ -172,18 +191,6 @@
         <div class="flex-1 p-8 overflow-y-auto relative">
             <div class="absolute top-10 right-10 w-32 h-32 border-4 border-dashed border-gray-300 rounded-full opacity-30 pointer-events-none rotate-12"></div>
 
-            @if (session('success'))
-                <div class="mb-8 p-4 bg-green-100 border-l-4 border-green-600 rotate-1 shadow-md relative max-w-lg mx-auto transform transition hover:scale-105 cursor-pointer">
-                    <div class="tape bg-white/40 -top-3 left-1/2 -translate-x-1/2 w-24 h-6 rotate-2"></div>
-                    <div class="flex items-center justify-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8 text-green-700">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                        </svg>
-                        <p class="font-hand text-2xl text-green-800 font-bold text-center">{{ session('success') }}</p>
-                    </div>
-                </div>
-            @endif
-
             <div class="grid md:grid-cols-3 gap-8 mb-12 px-4">
                 
                 <div class="relative group">
@@ -273,10 +280,10 @@
                                         </svg>
                                         Edit
                                     </button>
-                                    <form action="{{ route('admin.projects.destroy', $project) }}" method="POST" style="display:inline;" class="flex-1">
+                                    <form action="{{ route('admin.projects.destroy', $project) }}" method="POST" style="display:inline;" class="flex-1" data-confirm-delete data-confirm-message="Sobek halaman proyek ini?">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" onclick="return confirm('Sobek halaman proyek ini?')" class="w-full flex items-center justify-center gap-1 font-hand font-bold text-red-600 hover:bg-red-50 py-1 border border-transparent hover:border-red-200 rounded">
+                                        <button type="submit" class="w-full flex items-center justify-center gap-1 font-hand font-bold text-red-600 hover:bg-red-50 py-1 border border-transparent hover:border-red-200 rounded">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
                                             </svg>
@@ -298,6 +305,21 @@
             </div>
             
             <p class="text-center font-hand text-gray-400 mt-10 mb-4">~ End of Page ~</p>
+        </div>
+    </div>
+</div>
+</div>
+
+<div id="appPopup" class="hidden fixed inset-0 z-[80] bg-black/35 backdrop-blur-md p-4 flex items-center justify-center">
+    <div id="appPopupCard" class="w-full max-w-md border-2 shadow-2xl bg-white">
+        <div class="p-6 border-b border-black/10">
+            <h3 id="appPopupTitle" class="text-2xl font-marker text-[#231f1d]">Notifikasi</h3>
+            <p id="appPopupMessage" class="mt-2 text-base font-hand text-[#231f1d]"></p>
+            <ul id="appPopupList" class="mt-3 list-disc list-inside text-sm font-typewriter hidden"></ul>
+        </div>
+        <div class="p-4 flex items-center justify-end gap-3 bg-white/80">
+            <button id="appPopupCancel" type="button" class="hidden px-4 py-2 font-hand font-bold text-gray-600 hover:text-black">Batal</button>
+            <button id="appPopupOk" type="button" class="px-5 py-2 font-typewriter font-bold uppercase tracking-wider border border-black text-[#231f1d] bg-white hover:bg-black hover:text-white transition">Oke</button>
         </div>
     </div>
 </div>
@@ -374,7 +396,243 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/paper@0.12.17/dist/paper-full.min.js"></script>
 <script>
+    (function () {
+        const canvas = document.getElementById('dashboardWaveCanvas');
+        if (!canvas || typeof window.paper === 'undefined') {
+            return;
+        }
+
+        paper.setup(canvas);
+
+        const waves = [];
+        const pointer = {
+            x: paper.view.size.width / 2,
+            y: paper.view.size.height / 2,
+            radius: 180,
+            strength: 0.52,
+            active: false
+        };
+
+        function createWave(config) {
+            const path = new paper.Path({
+                strokeColor: config.color,
+                strokeWidth: config.strokeWidth,
+                strokeCap: 'round',
+                opacity: config.opacity
+            });
+
+            const points = [];
+            const segmentCount = Math.max(12, Math.round(paper.view.size.width / config.step));
+            for (let i = 0; i <= segmentCount; i++) {
+                const x = (i / segmentCount) * paper.view.size.width;
+                path.add(new paper.Point(x, config.baseY));
+                points.push({ baseY: config.baseY, offset: 0, velocity: 0 });
+            }
+
+            waves.push({
+                path,
+                points,
+                speed: config.speed,
+                amplitude: config.amplitude,
+                tension: config.tension,
+                damping: config.damping,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function buildScene() {
+            paper.project.clear();
+            waves.length = 0;
+            const h = paper.view.size.height;
+
+            createWave({ baseY: h * 0.2, color: '#34d399', strokeWidth: 2.7, opacity: 0.42, step: 56, speed: 0.017, amplitude: 13, tension: 0.085, damping: 0.84 });
+            createWave({ baseY: h * 0.28, color: '#60a5fa', strokeWidth: 2.5, opacity: 0.38, step: 60, speed: 0.015, amplitude: 11, tension: 0.085, damping: 0.85 });
+            createWave({ baseY: h * 0.36, color: '#f59e0b', strokeWidth: 2.1, opacity: 0.25, step: 64, speed: 0.013, amplitude: 10, tension: 0.08, damping: 0.86 });
+        }
+
+        function applyForce(point, pointX) {
+            if (!pointer.active) return;
+
+            const dx = pointX - pointer.x;
+            const dy = (point.baseY + point.offset) - pointer.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance > pointer.radius) return;
+
+            const falloff = 1 - (distance / pointer.radius);
+            point.velocity += (dy > 0 ? 1 : -1) * falloff * falloff * pointer.strength * 4.5;
+        }
+
+        paper.view.onMouseMove = function (event) {
+            pointer.x = event.point.x;
+            pointer.y = event.point.y;
+            pointer.active = true;
+        };
+
+        paper.view.onFrame = function (event) {
+            waves.forEach((wave) => {
+                for (let i = 0; i < wave.path.segments.length; i++) {
+                    const point = wave.points[i];
+                    const segment = wave.path.segments[i];
+                    const target = Math.sin((i * 0.33) + (event.count * wave.speed) + wave.phase) * wave.amplitude;
+
+                    applyForce(point, segment.point.x);
+
+                    point.velocity += (target - point.offset) * wave.tension;
+                    point.velocity *= wave.damping;
+                    point.offset += point.velocity;
+                    segment.point.y = point.baseY + point.offset;
+                }
+
+                wave.path.smooth({ type: 'continuous' });
+            });
+        };
+
+        paper.view.onResize = buildScene;
+
+        window.addEventListener('touchmove', function (event) {
+            const touch = event.touches && event.touches[0];
+            if (!touch) return;
+            pointer.x = touch.clientX;
+            pointer.y = touch.clientY;
+            pointer.active = true;
+        }, { passive: true });
+
+        window.addEventListener('touchend', function () { pointer.active = false; }, { passive: true });
+        window.addEventListener('mouseleave', function () { pointer.active = false; });
+        window.addEventListener('blur', function () { pointer.active = false; });
+
+        buildScene();
+    })();
+</script>
+
+<script>
+    const appPopupEl = document.getElementById('appPopup');
+    const appPopupCardEl = document.getElementById('appPopupCard');
+    const appPopupTitleEl = document.getElementById('appPopupTitle');
+    const appPopupMessageEl = document.getElementById('appPopupMessage');
+    const appPopupListEl = document.getElementById('appPopupList');
+    const appPopupOkEl = document.getElementById('appPopupOk');
+    const appPopupCancelEl = document.getElementById('appPopupCancel');
+    const dashboardContentEl = document.getElementById('dashboardContent');
+
+    const popupStyleMap = {
+        success: {
+            card: ['bg-green-50', 'border-green-600'],
+            title: ['text-green-800'],
+            ok: ['bg-green-600', 'text-white', 'border-green-700', 'hover:bg-green-700', 'hover:text-white']
+        },
+        error: {
+            card: ['bg-red-50', 'border-red-600'],
+            title: ['text-red-800'],
+            ok: ['bg-red-600', 'text-white', 'border-red-700', 'hover:bg-red-700', 'hover:text-white']
+        },
+        delete: {
+            card: ['bg-gray-100', 'border-gray-600'],
+            title: ['text-gray-800'],
+            ok: ['bg-gray-700', 'text-white', 'border-gray-800', 'hover:bg-gray-800', 'hover:text-white']
+        }
+    };
+
+    const popupResetClasses = [
+        'bg-green-50', 'border-green-600', 'text-green-800', 'bg-green-600', 'border-green-700', 'hover:bg-green-700',
+        'bg-red-50', 'border-red-600', 'text-red-800', 'bg-red-600', 'border-red-700', 'hover:bg-red-700',
+        'bg-gray-100', 'border-gray-600', 'text-gray-800', 'bg-gray-700', 'border-gray-800', 'hover:bg-gray-800',
+        'text-white'
+    ];
+
+    let popupOnConfirm = null;
+    let popupOnCancel = null;
+    let popupAutoCloseTimer = null;
+
+    function closeAppPopup() {
+        if (popupAutoCloseTimer) {
+            clearTimeout(popupAutoCloseTimer);
+            popupAutoCloseTimer = null;
+        }
+        appPopupEl.classList.add('hidden');
+        dashboardContentEl.classList.remove('blur-sm');
+        dashboardContentEl.classList.remove('pointer-events-none');
+        popupOnConfirm = null;
+        popupOnCancel = null;
+    }
+
+    function openAppPopup(options) {
+        const type = options.type || 'success';
+        const popupStyle = popupStyleMap[type] || popupStyleMap.success;
+        const message = options.message || '';
+        const listItems = Array.isArray(options.items) ? options.items : [];
+
+        appPopupCardEl.classList.remove(...popupResetClasses);
+        appPopupTitleEl.classList.remove(...popupResetClasses);
+        appPopupOkEl.classList.remove(...popupResetClasses);
+
+        appPopupCardEl.classList.add(...popupStyle.card);
+        appPopupTitleEl.classList.add(...popupStyle.title);
+        appPopupOkEl.classList.add(...popupStyle.ok);
+
+        appPopupTitleEl.textContent = options.title || 'Notifikasi';
+        appPopupMessageEl.textContent = message;
+        appPopupOkEl.textContent = options.confirmText || 'Oke';
+        appPopupOkEl.classList.toggle('hidden', options.showConfirmButton === false);
+
+        if (options.showCancel) {
+            appPopupCancelEl.classList.remove('hidden');
+            appPopupCancelEl.textContent = options.cancelText || 'Batal';
+        } else {
+            appPopupCancelEl.classList.add('hidden');
+        }
+
+        if (listItems.length > 0) {
+            appPopupListEl.classList.remove('hidden');
+            appPopupListEl.innerHTML = '';
+            listItems.forEach(function (item) {
+                const li = document.createElement('li');
+                li.textContent = item;
+                appPopupListEl.appendChild(li);
+            });
+        } else {
+            appPopupListEl.classList.add('hidden');
+            appPopupListEl.innerHTML = '';
+        }
+
+        popupOnConfirm = typeof options.onConfirm === 'function' ? options.onConfirm : null;
+        popupOnCancel = typeof options.onCancel === 'function' ? options.onCancel : null;
+
+        appPopupEl.classList.remove('hidden');
+        dashboardContentEl.classList.add('blur-sm');
+        dashboardContentEl.classList.add('pointer-events-none');
+
+        if (typeof options.autoCloseMs === 'number' && options.autoCloseMs > 0) {
+            popupAutoCloseTimer = setTimeout(function () {
+                closeAppPopup();
+            }, options.autoCloseMs);
+        }
+    }
+
+    appPopupOkEl.addEventListener('click', function () {
+        const onConfirm = popupOnConfirm;
+        closeAppPopup();
+        if (onConfirm) {
+            onConfirm();
+        }
+    });
+
+    appPopupCancelEl.addEventListener('click', function () {
+        const onCancel = popupOnCancel;
+        closeAppPopup();
+        if (onCancel) {
+            onCancel();
+        }
+    });
+
+    appPopupEl.addEventListener('click', function (event) {
+        if (event.target === appPopupEl) {
+            closeAppPopup();
+        }
+    });
+
     function openCreateModal() {
         document.getElementById('modalTitle').textContent = 'Project Baru';
         document.getElementById('submitBtnText').textContent = 'Tempel Proyek';
@@ -408,6 +666,44 @@
             closeModal();
         }
     });
+
+    document.querySelectorAll('form[data-confirm-delete]').forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            openAppPopup({
+                type: 'delete',
+                title: 'Konfirmasi Hapus',
+                message: form.dataset.confirmMessage || 'Yakin ingin menghapus data ini?',
+                confirmText: 'Hapus',
+                cancelText: 'Batal',
+                showCancel: true,
+                onConfirm: function () {
+                    form.submit();
+                }
+            });
+        });
+    });
+
+    @if ($errors->any())
+        openAppPopup({
+            type: 'error',
+            title: 'Gagal Menyimpan',
+            message: 'Periksa data berikut:',
+            items: @json($errors->all()),
+            confirmText: 'Tutup',
+            showConfirmButton: false,
+            autoCloseMs: 2600
+        });
+    @elseif (session('success'))
+        openAppPopup({
+            type: 'success',
+            title: 'Berhasil',
+            message: @json(session('success')),
+            confirmText: 'Sip',
+            showConfirmButton: false,
+            autoCloseMs: 2200
+        });
+    @endif
 </script>
 
 </body>

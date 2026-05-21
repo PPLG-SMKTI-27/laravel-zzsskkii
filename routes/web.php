@@ -1,9 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GpsTrackerController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
-use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\TeacherController;
+use Illuminate\Support\Facades\Route;
 
+// Public Routes
 Route::get('/', function () {
     return view('index');
 });
@@ -14,16 +17,25 @@ Route::get('/test-image', function () {
     return view('test-image');
 });
 
-// Authentication Routes
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest');
-Route::post('/login', [LoginController::class, 'login'])->middleware('guest');
-Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
+Route::get('/gps-tracker', [GpsTrackerController::class, 'index'])->name('gps-tracker.index');
+Route::post('/gps-tracker/locations', [GpsTrackerController::class, 'store'])->name('gps-tracker.locations.store');
+
+Route::get('/teacher', [TeacherController::class, 'index'])
+    ->name('teacher.index')
+    ->middleware(['auth', 'is.teacher', 'check.age:18', 'log.activity']);
 
 // Dashboard Route (Protected)
 Route::get('/dashboard', function () {
     $projects = \App\Models\Project::where('user_id', auth()->id())->get();
     return view('dashboard', compact('projects'));
 })->name('dashboard')->middleware('auth');
+
+// Profile Routes (Protected)
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 // Admin Projects Routes (Protected)
 Route::middleware('auth')->group(function () {
@@ -34,3 +46,5 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/projects/{project}', [ProjectController::class, 'update'])->name('admin.projects.update');
     Route::delete('/admin/projects/{project}', [ProjectController::class, 'destroy'])->name('admin.projects.destroy');
 });
+
+require __DIR__.'/auth.php';

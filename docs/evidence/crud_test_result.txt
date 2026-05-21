@@ -1,0 +1,8 @@
+
+   PASS  Tests\Feature\AdminProjectCrudTest
+  ✓ admin can create read update and delete own project                  0.17s  
+  ✓ create and edit pages are accessible for owner
+
+  Tests:    2 passed (22 assertions)
+  Duration: 0.22s
+

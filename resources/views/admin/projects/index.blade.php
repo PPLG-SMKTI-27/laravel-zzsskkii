@@ -12,7 +12,7 @@
 
 <body class="bg-emerald-50 text-emerald-950 antialiased">
 
-<div class="min-h-screen flex">
+<div id="adminContent" class="min-h-screen flex">
     <!-- Sidebar -->
     <div class="w-64 bg-emerald-900 text-white shadow-2xl">
         <div class="p-6 border-b border-emerald-700">
@@ -85,12 +85,6 @@
 
         <!-- Projects List -->
         <div class="flex-1 p-8">
-            @if (session('success'))
-                <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 font-semibold">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             @if ($projects->count() > 0)
                 <div class="grid gap-6">
                     @foreach ($projects as $project)
@@ -141,7 +135,7 @@
                                         <a href="{{ route('admin.projects.edit', $project) }}" class="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition">
                                             Edit
                                         </a>
-                                        <form action="{{ route('admin.projects.destroy', $project) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus proyek ini?');" style="display:inline;">
+                                        <form action="{{ route('admin.projects.destroy', $project) }}" method="POST" style="display:inline;" data-confirm-delete data-confirm-message="Yakin ingin menghapus proyek ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded-lg hover:bg-red-700 transition">
@@ -176,6 +170,174 @@
         </div>
     </div>
 </div>
+
+<div id="appPopup" class="hidden fixed inset-0 z-[80] bg-black/35 backdrop-blur-md p-4 flex items-center justify-center">
+    <div id="appPopupCard" class="w-full max-w-md border-2 shadow-2xl bg-white rounded-xl overflow-hidden">
+        <div class="p-6 border-b border-black/10">
+            <h3 id="appPopupTitle" class="text-2xl font-black text-emerald-900">Notifikasi</h3>
+            <p id="appPopupMessage" class="mt-2 text-base text-gray-700"></p>
+            <ul id="appPopupList" class="mt-3 list-disc list-inside text-sm text-gray-700 hidden"></ul>
+        </div>
+        <div class="p-4 flex items-center justify-end gap-3 bg-white/80">
+            <button id="appPopupCancel" type="button" class="hidden px-4 py-2 font-semibold text-gray-600 hover:text-black">Batal</button>
+            <button id="appPopupOk" type="button" class="px-5 py-2 font-bold border rounded-lg border-black text-[#231f1d] bg-white hover:bg-black hover:text-white transition">Oke</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const appPopupEl = document.getElementById('appPopup');
+    const appPopupCardEl = document.getElementById('appPopupCard');
+    const appPopupTitleEl = document.getElementById('appPopupTitle');
+    const appPopupMessageEl = document.getElementById('appPopupMessage');
+    const appPopupListEl = document.getElementById('appPopupList');
+    const appPopupOkEl = document.getElementById('appPopupOk');
+    const appPopupCancelEl = document.getElementById('appPopupCancel');
+    const adminContentEl = document.getElementById('adminContent');
+
+    const popupStyleMap = {
+        success: {
+            card: ['bg-green-50', 'border-green-600'],
+            title: ['text-green-800'],
+            ok: ['bg-green-600', 'text-white', 'border-green-700', 'hover:bg-green-700']
+        },
+        error: {
+            card: ['bg-red-50', 'border-red-600'],
+            title: ['text-red-800'],
+            ok: ['bg-red-600', 'text-white', 'border-red-700', 'hover:bg-red-700']
+        },
+        delete: {
+            card: ['bg-gray-100', 'border-gray-600'],
+            title: ['text-gray-800'],
+            ok: ['bg-gray-700', 'text-white', 'border-gray-800', 'hover:bg-gray-800']
+        }
+    };
+
+    const popupResetClasses = [
+        'bg-green-50', 'border-green-600', 'text-green-800', 'bg-green-600', 'border-green-700', 'hover:bg-green-700',
+        'bg-red-50', 'border-red-600', 'text-red-800', 'bg-red-600', 'border-red-700', 'hover:bg-red-700',
+        'bg-gray-100', 'border-gray-600', 'text-gray-800', 'bg-gray-700', 'border-gray-800', 'hover:bg-gray-800',
+        'text-white'
+    ];
+
+    let popupOnConfirm = null;
+    let popupOnCancel = null;
+    let popupAutoCloseTimer = null;
+
+    function closeAppPopup() {
+        if (popupAutoCloseTimer) {
+            clearTimeout(popupAutoCloseTimer);
+            popupAutoCloseTimer = null;
+        }
+        appPopupEl.classList.add('hidden');
+        adminContentEl.classList.remove('blur-sm');
+        adminContentEl.classList.remove('pointer-events-none');
+        popupOnConfirm = null;
+        popupOnCancel = null;
+    }
+
+    function openAppPopup(options) {
+        const type = options.type || 'success';
+        const popupStyle = popupStyleMap[type] || popupStyleMap.success;
+        const listItems = Array.isArray(options.items) ? options.items : [];
+
+        appPopupCardEl.classList.remove(...popupResetClasses);
+        appPopupTitleEl.classList.remove(...popupResetClasses);
+        appPopupOkEl.classList.remove(...popupResetClasses);
+
+        appPopupCardEl.classList.add(...popupStyle.card);
+        appPopupTitleEl.classList.add(...popupStyle.title);
+        appPopupOkEl.classList.add(...popupStyle.ok);
+
+        appPopupTitleEl.textContent = options.title || 'Notifikasi';
+        appPopupMessageEl.textContent = options.message || '';
+        appPopupOkEl.textContent = options.confirmText || 'Oke';
+        appPopupOkEl.classList.toggle('hidden', options.showConfirmButton === false);
+
+        if (options.showCancel) {
+            appPopupCancelEl.classList.remove('hidden');
+            appPopupCancelEl.textContent = options.cancelText || 'Batal';
+        } else {
+            appPopupCancelEl.classList.add('hidden');
+        }
+
+        if (listItems.length > 0) {
+            appPopupListEl.classList.remove('hidden');
+            appPopupListEl.innerHTML = '';
+            listItems.forEach(function (item) {
+                const li = document.createElement('li');
+                li.textContent = item;
+                appPopupListEl.appendChild(li);
+            });
+        } else {
+            appPopupListEl.classList.add('hidden');
+            appPopupListEl.innerHTML = '';
+        }
+
+        popupOnConfirm = typeof options.onConfirm === 'function' ? options.onConfirm : null;
+        popupOnCancel = typeof options.onCancel === 'function' ? options.onCancel : null;
+
+        appPopupEl.classList.remove('hidden');
+        adminContentEl.classList.add('blur-sm');
+        adminContentEl.classList.add('pointer-events-none');
+
+        if (typeof options.autoCloseMs === 'number' && options.autoCloseMs > 0) {
+            popupAutoCloseTimer = setTimeout(function () {
+                closeAppPopup();
+            }, options.autoCloseMs);
+        }
+    }
+
+    appPopupOkEl.addEventListener('click', function () {
+        const onConfirm = popupOnConfirm;
+        closeAppPopup();
+        if (onConfirm) {
+            onConfirm();
+        }
+    });
+
+    appPopupCancelEl.addEventListener('click', function () {
+        const onCancel = popupOnCancel;
+        closeAppPopup();
+        if (onCancel) {
+            onCancel();
+        }
+    });
+
+    appPopupEl.addEventListener('click', function (event) {
+        if (event.target === appPopupEl) {
+            closeAppPopup();
+        }
+    });
+
+    document.querySelectorAll('form[data-confirm-delete]').forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            openAppPopup({
+                type: 'delete',
+                title: 'Konfirmasi Hapus',
+                message: form.dataset.confirmMessage || 'Yakin ingin menghapus data ini?',
+                confirmText: 'Hapus',
+                cancelText: 'Batal',
+                showCancel: true,
+                onConfirm: function () {
+                    form.submit();
+                }
+            });
+        });
+    });
+
+    @if (session('success'))
+        openAppPopup({
+            type: 'success',
+            title: 'Berhasil',
+            message: @json(session('success')),
+            confirmText: 'Sip',
+            showConfirmButton: false,
+            autoCloseMs: 2200
+        });
+    @endif
+</script>
 
 </body>
 </html>

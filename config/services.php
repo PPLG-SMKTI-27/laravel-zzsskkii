@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'gps_tracker' => [
+        'token' => env('GPS_TRACKER_TOKEN', 'demo-gps-token'),
+    ],
+
 ];

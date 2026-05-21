@@ -104,7 +104,7 @@
                     <!-- Nama Project -->
                     <div>
                         <label class="block text-sm font-bold text-emerald-900 mb-2">Nama Proyek</label>
-                        <input type="text" name="name" value="{{ old('name', $project->name) }}" required
+                        <input type="text" name="title" value="{{ old('title', $project->title) }}" required
                                class="w-full px-4 py-3 border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition" 
                                placeholder="Nama proyek Anda">
                     </div>
